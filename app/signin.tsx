@@ -9,18 +9,18 @@ import {
   View,
 } from "react-native";
 
-export default function SignUp() {
+export default function SignIn() {
   const [selectedUserType, setSelectedUserType] = useState<string | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
 
   const { width, height } = useWindowDimensions();
 
-  const handleSignUp = () => {
+  const handleSignIn = () => {
     if (!selectedUserType) {
       setModalVisible(true);
     } else {
       if (selectedUserType === "teacher") {
-        //router.push("/welcome_teacher");
+        router.push("/teacher/signin");
       } else {
         //router.push("/parent/welcome_parent");
       }
@@ -71,17 +71,17 @@ export default function SignUp() {
         </TouchableOpacity>
       </View>
 
-      {/* Sign Up Button */}
+      {/* Sign In Button */}
       <TouchableOpacity
         className="bg-primary w-full py-3 rounded-full items-center mb-4"
-        onPress={handleSignUp}
+        onPress={handleSignIn}
       >
         <Text className="text-white text-3xl sm:text-4xl lg:text-5xl font-sans-medium">
           SIGN IN
         </Text>
       </TouchableOpacity>
 
-      {/* Login Link */}
+      {/* Sign Up Link */}
       <TouchableOpacity
         onPress={() => {
           router.push("/signup");
@@ -108,7 +108,7 @@ export default function SignUp() {
               Ooops!
             </Text>
             <Text className="text-center text-base sm:text-lg lg:text-xl font-sans-medium text-gray-700 mb-6">
-              Please select a user type before signing up.
+              Please select a user type before signing in.
             </Text>
             <TouchableOpacity
               className="bg-primary px-6 py-2 rounded-full"
